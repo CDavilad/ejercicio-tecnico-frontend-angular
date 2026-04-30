@@ -1,6 +1,6 @@
 # Prueba Técnica Frontend - Angular 2024
 
-Aplicación frontend bancaria desarrollada con **Angular 21** como solución a la prueba técnica de nivel **Senior**.
+Aplicación frontend bancaria desarrollada con **Angular 21** como solución a la prueba técnica de nivel **SemiSenior**.
 
 ---
 
