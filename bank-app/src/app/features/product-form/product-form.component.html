@@ -1,0 +1,122 @@
+<div class="form-page">
+  <div class="form-card">
+    <h2 class="form-card__title">{{ title() }}</h2>
+    <hr class="form-card__divider" />
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+
+        <!-- ID -->
+        <div class="form-group">
+          <label class="form-label" for="id">ID</label>
+          <input
+            id="id"
+            class="form-control"
+            [class.form-control--error]="isFieldInvalid('id')"
+            formControlName="id"
+            type="text"
+            autocomplete="off"
+          />
+          @if (getError('id')) {
+            <span class="form-error">{{ getError('id') }}</span>
+          }
+          @if (form.get('id')?.pending) {
+            <span class="form-hint">Verificando ID...</span>
+          }
+        </div>
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label class="form-label" for="name">Nombre</label>
+          <input
+            id="name"
+            class="form-control"
+            [class.form-control--error]="isFieldInvalid('name')"
+            formControlName="name"
+            type="text"
+          />
+          @if (getError('name')) {
+            <span class="form-error">{{ getError('name') }}</span>
+          }
+        </div>
+
+        <!-- Descripción -->
+        <div class="form-group">
+          <label class="form-label" for="description">Descripción</label>
+          <input
+            id="description"
+            class="form-control"
+            [class.form-control--error]="isFieldInvalid('description')"
+            formControlName="description"
+            type="text"
+          />
+          @if (getError('description')) {
+            <span class="form-error">{{ getError('description') }}</span>
+          }
+        </div>
+
+        <!-- Logo -->
+        <div class="form-group">
+          <label class="form-label" for="logo">Logo</label>
+          <input
+            id="logo"
+            class="form-control"
+            [class.form-control--error]="isFieldInvalid('logo')"
+            formControlName="logo"
+            type="text"
+            placeholder="URL del logo"
+          />
+          @if (getError('logo')) {
+            <span class="form-error">{{ getError('logo') }}</span>
+          }
+        </div>
+
+        <!-- Fecha Liberación -->
+        <div class="form-group">
+          <label class="form-label" for="date_release">Fecha Liberación</label>
+          <input
+            id="date_release"
+            class="form-control"
+            [class.form-control--error]="isFieldInvalid('date_release')"
+            formControlName="date_release"
+            type="date"
+          />
+          @if (getError('date_release')) {
+            <span class="form-error">{{ getError('date_release') }}</span>
+          }
+        </div>
+
+        <!-- Fecha Revisión -->
+        <div class="form-group">
+          <label class="form-label" for="date_revision">Fecha Revisión</label>
+          <input
+            id="date_revision"
+            class="form-control form-control--disabled"
+            formControlName="date_revision"
+            type="date"
+            readonly
+          />
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="onReset()"
+          [disabled]="isSubmitting()"
+        >
+          Reiniciar
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          [disabled]="form.invalid || isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Enviando...' : isEditMode() ? 'Actualizar' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
