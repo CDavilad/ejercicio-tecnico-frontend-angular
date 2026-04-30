@@ -62,7 +62,7 @@ export class ProductListComponent implements OnInit {
     this.loadProducts();
   }
 
-  loadProducts(): void {
+  private loadProducts(): void {
     this.isLoading.set(true);
     this.productService.getAll().subscribe({
       next: (data) => {

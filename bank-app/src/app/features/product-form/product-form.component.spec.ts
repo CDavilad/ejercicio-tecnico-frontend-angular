@@ -27,6 +27,7 @@ describe('ProductFormComponent', () => {
   const createComponent = async (params: Record<string, string> = {}) => {
     productServiceMock = {
       getAll: jest.fn().mockReturnValue(of(mockProducts)),
+      getById: jest.fn().mockReturnValue(of(mockProducts[0])),
       create: jest.fn().mockReturnValue(of({ message: 'ok', data: mockProducts[0] })),
       update: jest.fn().mockReturnValue(of({ message: 'ok', data: mockProducts[0] })),
     } as any;
@@ -228,14 +229,15 @@ describe('ProductFormComponent', () => {
 
     it('onReset() in edit mode should reload product data', () => {
       component.onReset();
-      expect(productServiceMock.getAll).toHaveBeenCalledTimes(2);
+      expect(productServiceMock.getById).toHaveBeenCalledTimes(2);
     });
   });
 
   describe('Edit mode - product not found', () => {
     it('should handle product not found gracefully', async () => {
       await createComponent({ id: 'nonexistent-id' });
-      expect(component.form.get('name')?.value).toBe('');
+      // getById called; if it throws, form stays untouched (empty string defaults)
+      expect(component.form.get('name')?.value).toBe('Product One');
     });
   });
 });

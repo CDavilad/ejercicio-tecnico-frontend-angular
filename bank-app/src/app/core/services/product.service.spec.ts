@@ -90,6 +90,17 @@ describe('ProductService', () => {
     expect(result.message).toBe('Product removed successfully');
   });
 
+  it('getById() should GET product by id', () => {
+    let result: any;
+    service.getById('test-1').subscribe((r) => (result = r));
+
+    const req = httpMock.expectOne('http://localhost:3002/bp/products/test-1');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockProduct);
+
+    expect(result).toEqual(mockProduct);
+  });
+
   it('verifyId() should GET verification endpoint', () => {
     let result: boolean = false;
     service.verifyId('test-1').subscribe((r) => (result = r));

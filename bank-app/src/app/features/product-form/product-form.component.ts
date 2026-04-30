@@ -53,7 +53,7 @@ export class ProductFormComponent implements OnInit {
     this.isEditMode() ? 'Formulario de Edición' : 'Formulario de Registro'
   );
 
-  form = this.fb.group({
+  readonly form = this.fb.group({
     id: [
       '',
       {
@@ -98,19 +98,16 @@ export class ProductFormComponent implements OnInit {
   }
 
   private loadProductForEdit(id: string): void {
-    this.productService.getAll().subscribe({
-      next: (products) => {
-        const product = products.find((p) => p.id === id);
-        if (product) {
-          this.form.patchValue({
-            id: product.id,
-            name: product.name,
-            description: product.description,
-            logo: product.logo,
-            date_release: product.date_release,
-            date_revision: product.date_revision,
-          });
-        }
+    this.productService.getById(id).subscribe({
+      next: (product) => {
+        this.form.patchValue({
+          id: product.id,
+          name: product.name,
+          description: product.description,
+          logo: product.logo,
+          date_release: product.date_release,
+          date_revision: product.date_revision,
+        });
       },
     });
   }
@@ -145,24 +142,18 @@ export class ProductFormComponent implements OnInit {
       date_revision: formValue.date_revision ?? '',
     };
 
-    if (this.isEditMode()) {
-      const { id, ...rest } = product;
-      this.productService.update(id, rest).subscribe({
-        next: () => {
-          this.isSubmitting.set(false);
-          this.router.navigate(['/products']);
-        },
-        error: () => this.isSubmitting.set(false),
-      });
-    } else {
-      this.productService.create(product).subscribe({
-        next: () => {
-          this.isSubmitting.set(false);
-          this.router.navigate(['/products']);
-        },
-        error: () => this.isSubmitting.set(false),
-      });
-    }
+    const { id, ...rest } = product;
+    const request$ = this.isEditMode()
+      ? this.productService.update(id, rest)
+      : this.productService.create(product);
+
+    request$.subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.router.navigate(['/products']);
+      },
+      error: () => this.isSubmitting.set(false),
+    });
   }
 
   onReset(): void {

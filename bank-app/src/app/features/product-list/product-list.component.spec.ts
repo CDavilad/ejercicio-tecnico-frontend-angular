@@ -138,7 +138,7 @@ describe('ProductListComponent', () => {
 
   it('should handle error on getAll()', () => {
     productServiceMock.getAll.mockReturnValue(throwError(() => new Error('fail')));
-    component.loadProducts();
+    (component as any).loadProducts();
     expect(component.isLoading()).toBe(false);
   });
 });
